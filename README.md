@@ -70,7 +70,7 @@ Only measured numbers are recorded. If a run wasn't timed, it isn't claimed.
 
 ```
 detection-lab/
-├── README.md          # this file
+├── README.md 
 ├── LICENSE            # MIT — rules are meant to be reused
 ├── rules/             # Sigma detection rules, one technique per file
 ├── tests/             # Atomic Red Team execution logs proving each rule fires
