@@ -1,0 +1,23 @@
+# Captured network traffic — large binaries, no review value
+*.pcap
+*.pcapng
+*.cap
+
+# Raw log exports and simulation output dumps
+*.log
+logs/
+
+# Secrets: agent enrollment keys, API tokens, passwords.
+# Detection engineers commit rules, not credentials.
+.secrets/
+*.env
+.env
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~
