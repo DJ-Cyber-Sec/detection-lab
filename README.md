@@ -15,34 +15,46 @@ a recorded false-positive rate from tuning.
 
 ```mermaid
 graph LR
-    subgraph PiB[Pi B — Target Segment]
-        AD[Samba AD DC]
-        JUICE[Juice Shop / DVWA containers]
-        SSH[SSH / RDP targets]
+    subgraph PiB[Pi B — Target Segment 192.168.56.2]
+        JUICE[Juice Shop :3000]
+        DVWA[DVWA :80]
+        SSH[host sshd, user labuser]
     end
-    subgraph PiA[Pi A — Network Sensor]
-        SURICATA[Suricata IDS]
-        ZEEK[Zeek]
-        PIHOLE[Pi-hole DNS telemetry]
+    subgraph PiA[Pi A — Sensor / Gateway]
+        GW[eth0: 10.0.0.60 + 192.168.56.1<br/>ip_forward=1, wlan0 off]
+        SURICATA[Suricata af-packet eth0]
+        ZEEK[Zeek eth0]
+        PIHOLE[Pi-hole DNS :53]
     end
-    WIN[Windows VM<br/>Sysmon → Wazuh agent]
+    WIN[Windows Server 2025 VM<br/>WIN-9UADL7S1REJ, 10.0.0.86<br/>Sysmon + SwiftOnSecurity config]
+    TP[TP-Link switch / home network 10.0.0.0/24]
     subgraph WS[Workstation — SOC Backend]
-        WAZUH[Wazuh manager + indexer]
+        WAZUH[Wazuh manager + indexer — Phase 3]
     end
 
-    AD --> PiA
     JUICE --> PiA
+    DVWA --> PiA
     SSH --> PiA
-    PIHOLE --> SURICATA
-    ZEEK --> WAZUH
-    SURICATA --> WAZUH
-    WIN --> WAZUH
+    PIHOLE --> GW
+    SURICATA --> GW
+    ZEEK --> GW
+    WIN -->|DNS via Pi-hole| PIHOLE
+    WIN --> TP
+    GW --> TP
+    TP -.->|Phase 3: agent ingestion| WS
 ```
 
-Both Pis sit on their own bridge/VLAN and all telemetry is forced through Pi A.
-The segmentation matters for two reasons: it lets me separate network-borne from
-endpoint-borne detection, and it makes DNS a first-class detection source — where
-C2 beaconing, tunneling, and exfiltration surface earliest.
+Pi A holds a second address on its single Ethernet port and routes for the
+target segment (192.168.56.0/24) via `ip_forward` — routing-based segmentation
+rather than link isolation, since the Pi 4 has one NIC and the switch is
+unmanaged. All target-segment telemetry transits Pi A by routing. Samba AD DC is
+deferred (ARM64 image gap) and revisited in Phase 4. The segmentation matters
+for two reasons: it lets me separate network-borne from endpoint-borne
+detection, and it makes DNS a first-class detection source — where C2 beaconing,
+tunneling, and exfiltration surface earliest.
+
+The full design document — as-built architecture, planned build-out, design
+decisions, known gaps, and conventions — lives in [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ## Detection Coverage
 
@@ -70,13 +82,13 @@ Only measured numbers are recorded. If a run wasn't timed, it isn't claimed.
 
 ```
 detection-lab/
-├── README.md 
-├── LICENSE            # MIT — rules are meant to be reused
-├── rules/             # Sigma detection rules, one technique per file
-├── tests/             # Atomic Red Team execution logs proving each rule fires
-├── coverage/          # Navigator layer JSON + coverage writeup
-├── deploy/            # Ansible/docker-compose to rebuild the lab from zero
-└── docs/              # architecture notes and tuning methodology
+├── README.md           # this file
+├── LICENSE             # MIT — rules are meant to be reused
+├── rules/              # Sigma detection rules, one technique per file
+├── tests/              # Atomic Red Team execution logs proving each rule fires
+├── coverage/           # Navigator layer JSON + coverage writeup
+├── deploy/             # Ansible/docker-compose to rebuild the lab from zero
+└── docs/               # DESIGN.md (master design doc), phase notes, tuning methodology
 ```
 
 ## Honest Limitations
