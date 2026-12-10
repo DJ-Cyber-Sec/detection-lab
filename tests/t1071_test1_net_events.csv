@@ -1,0 +1,20 @@
+"Message","Id","Version","Qualifiers","Level","Task","Opcode","Keywords","RecordId","ProviderName","ProviderId","LogName","ProcessId","ThreadId","MachineName","UserId","TimeCreated","ActivityId","RelatedActivityId","ContainerLog","MatchedQueryIds","Bookmark","LevelDisplayName","OpcodeDisplayName","TaskDisplayName","KeywordsDisplayNames","Properties"
+"Network connection detected:
+RuleName: -
+UtcTime: 2026-12-10 02:51:06.694
+ProcessGuid: {cc616098-1399-6b1a-0b05-000000000300}
+ProcessId: 11088
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+User: WIN-9UADL7S1REJ\Administrator
+Protocol: tcp
+Initiated: true
+SourceIsIpv6: true
+SourceIp: 2601:1c2:300:4f42:1457:f44a:b7bb:9eb2
+SourceHostname: WIN-9UADL7S1REJ
+SourcePort: 57588
+SourcePortName: -
+DestinationIsIpv6: true
+DestinationIp: 2606:50c0:8002:0:0:0:0:154
+DestinationHostname: -
+DestinationPort: 443
+DestinationPortName: https","3","5",,"4","3","0","-9223372036854775808","3889","Microsoft-Windows-Sysmon","5770385f-c22a-43e0-bf4c-06f5698ffbd9","Microsoft-Windows-Sysmon/Operational","7468","7532","WIN-9UADL7S1REJ","S-1-5-18","12/9/2026 6:51:09 PM",,,"Microsoft-Windows-Sysmon/Operational","System.UInt32[]","System.Diagnostics.Eventing.Reader.EventBookmark","Information","Info","Network connection detected (rule: NetworkConnect)","System.Collections.ObjectModel.ReadOnlyCollection`1[System.String]","System.Collections.Generic.List`1[System.Diagnostics.Eventing.Reader.EventProperty]"
