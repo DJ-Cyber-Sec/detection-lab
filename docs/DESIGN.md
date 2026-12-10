@@ -105,7 +105,7 @@ ART loop on the VM, elevated PowerShell:
 | Test | Result | Artifact |
 |---|---|---|
 | T1059.001 #1 | PASS — full PowerSploit Invoke-Mimikatz `-DumpCreds` chain captured (Event ID 1), incl. child processes and SHA256/IMPHASH hashes | `tests/t1059_001_test1_events.csv` |
-| T1071 #1 | PASS w/ caveat — Event IDs 22 + 3 captured payload-download traffic (DNS query raw.githubusercontent.com, TCP/443 to GitHub); **telnet C2 channel on loopback :23 not captured** — Phase 4 re-validation item | `tests/t1071_test1_dns_events.csv`, `tests/t1071_test1_net_events.csv` |
+| T1071 #1 | PASS w/ caveat — Event IDs 22 + 3 captured payload-download traffic (DNS query raw.githubusercontent.com, TCP/443 to GitHub); **telnet C2 channel on loopback :23 not captured** — Phase 5 re-validation item | `tests/t1071_test1_dns_events.csv`, `tests/t1071_test1_net_events.csv` |
 
 ---
 
@@ -157,7 +157,7 @@ table and Honest Limitations. Final commit closes Project 1.
 
 ### Roadmap beyond Project 1 (not yet scheduled)
 
-- **Project 2 — Vulnerability management pipeline:** Nessus/OpenVAS scanning the
+- **Project 2 — Vulnerability management pipeline:** Nessus/OpenVAS scanning the target
   segment + VM, findings into TheHive or ServiceNow dev instance, ranked by EPSS +
   asset criticality, SLA metrics across simulated patch cycles. Starts only after
   Project 1's Phase 7 commit exists.
@@ -188,7 +188,7 @@ table and Honest Limitations. Final commit closes Project 1.
 | Item | Status | Resolution path |
 |---|---|---|
 | Samba AD DC container | Deferred — ARM64 pull failure | Phase 4: find arm64 build or substitute; needed for T1087.002 rule |
-| T1071 telnet C2 channel | Uncaptured in Phase 2 window | Phase 4 re-validation with isolated capture window |
+| T1071 telnet C2 channel | Uncaptured in Phase 2 window | Phase 5 re-validation with isolated capture window |
 | VM IPv6 (SLAAC) | Outbound traffic is IPv6 | Packet-capture assumptions must account for it; Pi-hole DNS visibility confirmed regardless |
 | Windows eval expiry | ~180 days from install | Rearm cycle (`slmgr /rearm`); script Sysmon deploy so re-image is minutes |
 | Zeek log path | Fixed via WorkingDirectory in unit file | Documented; don't regress — bare `zeek` invocation writes to CWD |

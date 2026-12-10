@@ -72,7 +72,7 @@ MITRE ATT&CK Navigator: mitre-attack.github.io/attack-navigator).
 |---|---|
 | Detections published | 0 |
 | ATT&CK techniques covered | 0 |
-| Simulation runs executed | 0 |
+| Simulation runs executed | 2 |
 | False-positive rate (baseline) | not measured |
 | False-positive rate (post-tuning) | not measured |
 
